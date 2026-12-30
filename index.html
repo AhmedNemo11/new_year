@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قلب السنة الجديدة</title>
+<meta name="claude:search" content="A magical winter New Year greeting page in Arabic with falling snow, an aurora night sky and a glowing crystal heart. Tapping the heart bursts it into sparks that form 2027 and reveals a wish signed by Ahmed Ghoneim.">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Tajawal,Tahoma,sans-serif;color:#f4f1ff;background:linear-gradient(#060a24,#161045 55%,#3b1650) #060a24;overflow:hidden}
+.aurora{position:fixed;inset:-30% -30% 35%;pointer-events:none;filter:blur(55px);opacity:.55;background:radial-gradient(40% 25% at 30% 45%,#2ee6c5,transparent),radial-gradient(35% 30% at 70% 55%,#a855f7,transparent),radial-gradient(30% 20% at 55% 70%,#ff4d8d,transparent);animation:drift 12s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(12%) skewX(-10deg) scaleY(1.15)}}
+.hill{position:fixed;left:0;bottom:0;width:100%;height:16vh;pointer-events:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+main{position:relative;z-index:1;height:100%;overflow:auto;display:grid;padding:20px;text-align:center}
+.scene{grid-area:1/1;margin:auto;display:flex;flex-direction:column;align-items:center;transition:opacity .8s,transform .8s,visibility .8s}
+#start{gap:36px}
+#ask{gap:18px;width:100%;max-width:360px}
+#ask label{font-family:'Aref Ruqaa',serif;font-size:2rem;line-height:1.7}
+#who{font:inherit;font-size:1.3rem;width:100%;text-align:center;color:#fff;background:#ffffff18;border:1px solid #ffd9a077;border-radius:99px;padding:12px 20px;outline:0}
+#who:focus{border-color:#ffd9a0;box-shadow:0 0 24px #ff7aa888}
+#go{font-weight:700;color:#3a0b24;background:linear-gradient(100deg,#ffd9a0,#ff9ec0);border-radius:99px;padding:11px 36px}
+#start,body.named #ask{opacity:0;visibility:hidden}
+body.named #start{opacity:1;visibility:visible}
+.halo{position:relative;width:min(68vw,290px)}
+.halo::before{content:"";position:absolute;inset:-18%;border-radius:50%;background:conic-gradient(transparent,#ffd9a0aa,transparent 35%,transparent 50%,#ff8fc0aa,transparent 85%);-webkit-mask:radial-gradient(closest-side,transparent 93%,#000 95%,transparent);mask:radial-gradient(closest-side,transparent 93%,#000 95%,transparent);animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+button:focus-visible{outline:2px solid #ffd9a0;outline-offset:6px}
+#heart{position:relative;display:block;width:100%;border-radius:40px;filter:drop-shadow(0 0 22px #ff5c8a) drop-shadow(0 0 60px #ff2e7488);animation:beat 1.5s ease-in-out infinite}
+#heart svg{display:block;width:100%}
+@keyframes beat{0%,42%,100%{transform:scale(1)}14%{transform:scale(1.09)}28%{transform:scale(1.01)}36%{transform:scale(1.05)}}
+.hint{font-size:1.2rem;text-shadow:0 2px 10px #000}
+#msg{opacity:0;visibility:hidden;transform:translateY(20px);width:100%;max-width:430px;gap:10px}
+#year{width:100%;height:110px;direction:ltr;font-weight:800;font-size:5rem;line-height:110px;color:transparent}
+.card{padding:22px 20px;border-radius:28px;background:#ffffff12;border:1px solid #ffffff30;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 20px 60px #0007,inset 0 1px #ffffff30}
+h1{font-family:'Aref Ruqaa',serif;font-size:clamp(2.3rem,10.5vw,3.4rem);line-height:1.5;background:linear-gradient(100deg,#d9a557,#fff3d1 40%,#ffc773 60%,#fff3d1 80%,#d9a557);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:250% 0}}
+.en{font-size:1.4rem;font-weight:700;margin-bottom:10px}
+.wish{line-height:1.9;font-size:1.08rem}
+.sign{margin-top:14px;padding-top:12px;border-top:1px solid #ffffff2a;color:#ffc6da;line-height:1.7}
+.sign strong{display:block;font-family:'Aref Ruqaa',serif;font-size:1.8rem;color:#fff}
+#again{border:1px solid #ffd9a077;border-radius:99px;padding:7px 22px}
+body.named.open #start{opacity:0;visibility:hidden;transform:scale(1.6)}
+.open #msg{opacity:1;visibility:visible;transform:none;transition-delay:.4s}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}#year{color:#ffd9a0}}
+</style>
+</head>
+<body>
+<div class="aurora"></div>
+<svg class="hill" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#8f9bd6" opacity=".55" d="M0 55Q90 5 200 50T400 30V100H0Z"/><path fill="#e8edff" d="M0 75Q100 45 210 75T400 65V100H0Z"/></svg>
+<canvas id="c" aria-hidden="true"></canvas>
+<main>
+  <div class="scene" id="ask">
+    <label for="who">اسمك إيه يا جميل؟</label>
+    <input id="who" maxlength="24" autocomplete="off" placeholder="اكتب اسمك هنا">
+    <button id="go">يلا بينا ✨</button>
+  </div>
+  <div class="scene" id="start">
+    <div class="halo">
+      <button id="heart" aria-label="افتح المفاجأة">
+        <svg viewBox="0 0 200 180" aria-hidden="true">
+          <defs><radialGradient id="g" cx="34%" cy="26%" r="85%"><stop offset="0" stop-color="#ffe3ec"/><stop offset=".3" stop-color="#ff5c8a"/><stop offset=".75" stop-color="#c70f55"/><stop offset="1" stop-color="#6d0a45"/></radialGradient></defs>
+          <path fill="url(#g)" stroke="#ffc2d6" stroke-width="2" d="M100 172C40 132 8 98 8 58 8 28 30 8 56 8c20 0 36 11 44 28C108 19 124 8 144 8c26 0 48 20 48 50 0 40-32 74-92 114Z"/>
+          <path fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="7" stroke-linecap="round" d="M27 58c1-18 13-30 30-31"/>
+        </svg>
+      </button>
+    </div>
+    <p class="hint">في هدية صغيرة مستخبية جوه القلب… دوس عليه ✨</p>
+  </div>
+  <div class="scene" id="msg" aria-live="polite">
+    <div id="year">2027</div>
+    <div class="card">
+      <h1>سنة سعيدة عليك<br>يا <bdi id="name"></bdi></h1>
+      <p class="en" dir="ltr">Happy New Year</p>
+      <p class="wish">أتمنالك سنة دافية زي ضحكتك، مليانة راحة بال وأخبار حلوة، وكل حلم مستنيه يبقى حقيقة ❤️</p>
+      <p class="sign">اتعمل بكل حب من<strong>أحمد غنيم</strong><span dir="ltr">Data Scientist &amp; AI Engineer</span></p>
+    </div>
+    <button id="again">شوف السحر تاني</button>
+  </div>
+</main>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),body=document.body,year=document.getElementById('year');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=Math.random,TAU=6.283;
+let W,H,sparks=[],dots=[],flakes=[],stars=[],timers=[];
+function size(){
+  const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+  flakes=Array.from({length:Math.min(220,W*H/3500|0)},()=>{const z=R();return{x:R()*W,y:R()*H,z,r:.8+z*z*3.5,p:R()*TAU}});
+  stars=Array.from({length:70},()=>({x:R()*W,y:R()*H*.6,p:R()*TAU}));
+  if(dots.length)formYear();
+}
+function dot(px,py,r,col,a){x.globalAlpha=a;x.fillStyle=col;x.beginPath();x.arc(px,py,r,0,TAU);x.fill()}
+const colors=['#ffd9a0','#ff7aa8','#7ff5dd','#c9a2ff','#ffffff'];
+function burst(px,py,n=70){const col=colors[R()*colors.length|0];for(let i=0;i<n;i++){const a=R()*TAU,s=1+R()*4.5;sparks.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,c:R()<.25?'#fff':col})}}
+function formYear(){
+  const b=year.getBoundingClientRect(),o=document.createElement('canvas'),w=o.width=Math.round(b.width),h=o.height=110,g=o.getContext('2d');
+  g.font='800 96px Tajawal, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('2027',w/2,h/2);
+  const data=g.getImageData(0,0,w,h).data,t=[];
+  for(let j=0;j<h;j+=4)for(let i=0;i<w;i+=4)if(data[(j*w+i)*4+3]>128)t.push([b.left+i,b.top+j]);
+  dots=t.map(([tx,ty],i)=>({x:dots[i]?dots[i].x:W/2,y:dots[i]?dots[i].y:H/2,tx,ty,p:R()*TAU,k:.03+R()*.05}));
+}
+function loop(ms){
+  const t=ms/1000||0;
+  x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);
+  for(const s of stars)dot(s.x,s.y,1,'#fff',.35+.35*Math.sin(t*2+s.p));
+  for(const f of flakes){
+    if(!calm){f.y+=.35+f.z*1.6;f.x+=Math.sin(t+f.p)*.4+.15;if(f.y>H){f.y=-6;f.x=R()*W}if(f.x>W)f.x=0}
+    dot(f.x,f.y,f.r,'#fff',.3+f.z*.55);
+  }
+  x.globalCompositeOperation='lighter';
+  sparks=sparks.filter(p=>p.life>0);
+  for(const p of sparks){
+    p.x+=p.vx;p.y+=p.vy;p.vx*=.975;p.vy=p.vy*.975+.045;p.life-=.013;
+    x.globalAlpha=Math.max(p.life,0);x.strokeStyle=p.c;x.lineWidth=2;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-p.vx*3,p.y-p.vy*3);x.stroke();
+  }
+  for(const d of dots){d.x+=(d.tx-d.x)*d.k;d.y+=(d.ty-d.y)*d.k;const a=.75+.25*Math.sin(t*4+d.p);dot(d.x,d.y,4,'#ff9a5a',a*.2);dot(d.x,d.y,1.7,'#ffe6b8',a)}
+  requestAnimationFrame(loop);
+}
+size();addEventListener('resize',size);requestAnimationFrame(loop);
+document.querySelector('main').addEventListener('scroll',()=>{if(dots.length)formYear()});
+const who=document.getElementById('who');
+function enter(){
+  const v=who.value.trim();
+  if(!v){who.placeholder='قولّي اسمك الأول 😊';who.focus();return}
+  document.getElementById('name').textContent=v;who.blur();body.classList.add('named');
+  if(!calm)burst(W/2,H/2,90);
+}
+document.getElementById('go').onclick=enter;
+who.addEventListener('keydown',e=>{if(e.key==='Enter')enter()});
+function fire(){burst(W*(.12+R()*.76),H*(.08+R()*.35))}
+document.getElementById('heart').onclick=()=>{
+  body.classList.add('open');
+  if(calm)return;
+  burst(W/2,H/2,180);
+  timers.push(setTimeout(formYear,1300),setInterval(fire,900));
+};
+document.getElementById('again').onclick=()=>{timers.forEach(clearTimeout);timers=[];dots=[];body.classList.remove('open')};
+</script>
+</body>
+</html>
